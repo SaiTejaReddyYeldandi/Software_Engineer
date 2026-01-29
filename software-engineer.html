@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sai Teja Reddy · Software Engineer</title>
+  <meta name="description" content="Job-focused landing page and portfolio of Sai Teja Reddy Yeldandi — Software Engineer (ex-Optum). Java, Spring Boot, REST APIs, React/Angular, SQL, Automation." />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="color-scheme" content="light dark" />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Sai Teja Reddy · Software Engineer" />
+  <meta property="og:description" content="Projects, experience, skills, and contact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saiteja5656.github.io/portfolio_saiteja/software-engineer/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💻</text></svg>">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --bg-soft:#121a2b; --card:#0f1727; --text:#eaf0ff; --muted:#9db0d9; --line:rgba(255,255,255,.08);
+      --brand:#6ad3ff; --accent:#a9ff68; --danger:#ff6b6b; --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --max:1080px; --code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f7f9ff; --bg-soft:#eef3ff; --card:#ffffff; --text:#121a2b; --muted:#4a5b82; --line:rgba(0,10,40,.10); --shadow:0 12px 28px rgba(10,40,80,.12); }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--max);margin-inline:auto;padding:22px}
+    /* Topbar */
+    header{position:sticky;top:0;background:linear-gradient( to bottom, rgba(11,18,32,.9), rgba(11,18,32,.6) );backdrop-filter:saturate(180%) blur(8px);z-index:40;border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:14px;font-weight:800}
+    .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#08121f;font-weight:900}
+    .navlinks{display:flex;gap:12px;flex-wrap:wrap}
+    .navlinks a{padding:8px 12px;border-radius:12px}
+    .navlinks a:hover{background:rgba(255,255,255,.06)}
+    .toggle{border:1px solid var(--line);background:transparent;border-radius:12px;padding:8px 10px;color:var(--text)}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;padding:42px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero .card{padding:28px}
+    h1{font-size:clamp(28px,4.2vw,46px);margin:0 0 10px;line-height:1.1}
+    p.lead{font-size:clamp(14px,2.2vw,18px);color:var(--muted)}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{background:var(--brand);color:#001018;border:none;padding:11px 16px;border-radius:12px;font-weight:800;box-shadow:var(--shadow)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+    .badge{padding:6px 10px;border-radius:30px;background:rgba(255,255,255,.06);border:1px dashed var(--line);font-size:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+    .stat{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+    .stat b{font-size:22px;display:block}
+
+    /* Sections */
+    section{padding:26px 0}
+    .grid{display:grid;gap:18px}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .tile{padding:20px}
+    .kicker{letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-size:12px}
+    .meta{color:var(--muted);font-size:13px}
+    ul.clean{margin:10px 0 0;padding-left:20px}
+    ul.clean li{margin:8px 0}
+    code{font-family:var(--code);background:rgba(255,255,255,.06);padding:2px 6px;border-radius:8px}
+
+    /* Project cards */
+    .project{position:relative;overflow:hidden}
+    .project h3{margin:6px 0}
+    .project .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;border:1px solid var(--line);padding:4px 8px;border-radius:999px;color:var(--muted)}
+
+    /* Footer */
+    .footer{padding:30px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+
+    /* Responsive */
+    @media (max-width:980px){ .hero{grid-template-columns:1fr} .grid.cols-2{grid-template-columns:1fr} .grid.cols-3{grid-template-columns:1fr} }
+
+    /* Print-friendly resume view */
+    @media print{ header, .cta a[href^="#"], .footer{display:none} body{background:#fff;color:#000} .card{box-shadow:none;border:1px solid #ddd} }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Sai Teja Reddy Yeldandi",
+    "email":"mailto:saitejareddy.yeldandi@mycit.ie",
+    "telephone":"+353-899-403-943",
+    "jobTitle":"Software Engineer",
+    "alumniOf":[{"@type":"CollegeOrUniversity","name":"Munster Technological University"},{"@type":"CollegeOrUniversity","name":"CMR Institute of Technology (JNTUH)"}],
+    "sameAs":["https://www.linkedin.com/in/saitejareddy-yeldandi","https://github.com/saiteja5656"],
+    "url":"https://saiteja5656.github.io/portfolio_saiteja/software-engineer/"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="avatar" aria-hidden="true">ST</div>
+        <div>
+          <div>Sai Teja Reddy Yeldandi</div>
+          <div class="meta">Software Engineer • Full‑Stack • Automation & APIs</div>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="toggle" title="Toggle theme (t)">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero: Job-focused punchline + recruiter CTAs -->
+    <section class="hero">
+      <div class="card">
+        <h1>Software Engineer building scalable applications, APIs, and automations.</h1>
+        <p class="lead">Former Associate Software Engineer at Optum (UnitedHealth Group) with 2.5+ years of experience delivering full‑stack healthcare applications in Agile environments. Strong background in Java, Spring Boot, REST APIs, SQL databases, and frontend development using React, Angular, and TypeScript. Experienced in automation, UAT, and production deployments.</p>
+        <div class="badges" aria-label="Key skills">
+          <span class="badge">Java · Spring Boot · REST APIs</span>
+          <span class="badge">React · Angular · TypeScript</span>
+          <span class="badge">SQL Server · MySQL</span>
+          <span class="badge">Automation · Agile · SDLC</span>
+        </div>
+        <div class="cta" role="group" aria-label="Calls to action">
+          <a class="btn" href="resume.pdf" download>Download Résumé</a>
+          <a class="btn secondary" href="#contact">Contact Me</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/saitejareddy-yeldandi" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn secondary" href="https://github.com/saiteja5656" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+        <div class="stats" aria-label="Impact quick stats">
+          <div class="stat"><b>2.5+</b><span class="meta">Years @ Optum</span></div>
+          <div class="stat"><b>1200+</b><span class="meta">Requests delivered</span></div>
+          <div class="stat"><b>40%</b><span class="meta">QA effort reduced</span></div>
+        </div>
+      </div>
+      <aside class="card tile" aria-label="Highlights">
+        <div class="kicker">Highlights</div>
+        <ul class="clean">
+          <li>Built SmartDCOM automation features including auto‑closure workflows, ServiceNow API integrations, and email enhancements.</li>
+          <li>Delivered UI components and REST-driven features supporting internal healthcare operations and incident workflows.</li>
+          <li>Supported UAT, production deployments, and incident resolution with strong collaboration across distributed teams.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="grid cols-3">
+        <article class="card tile project">
+          <div class="kicker">Full‑Stack · Java</div>
+          <h3>Employee Management System</h3>
+          <p>Designed and implemented a complete CRUD-based employee management system using Java, Spring Boot, MySQL, and Angular/TypeScript. Built REST APIs, database schema, and responsive UI following enterprise application standards.</p>
+          <div class="tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">MySQL</span></div>
+        </article>
+        <article class="card tile project">
+          <div class="kicker">Frontend · Angular</div>
+          <h3>Rotten Potatoes — Movie Review App</h3>
+          <p>Designed and developed an Angular application with authentication, movie listings, and detailed review pages. Implemented structured navigation, reusable UI components, and dynamic content rendering for a responsive user experience.</p>
+          <div class="tags"><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Bootstrap</span></div>
+        </article>
+        <article class="card tile project">
+          <div class="kicker">Engineering · Python</div>
+          <h3>Time Series Forecasting Platform</h3>
+          <p>Built an end-to-end forecasting application with modular data pipelines, model evaluation, and external sentiment API integration (FinBERT), emphasizing clean architecture and production-ready code practices.</p>
+          <div class="tags"><span class="tag">Pandas</span><span class="tag">TensorFlow</span><span class="tag">APIs</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience for recruiters --> for recruiters -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="card tile">
+        <div class="kicker">Jul 2021 – Feb 2024 · Hyderabad, India</div>
+        <h3>Associate Software Engineer — Optum (UnitedHealth Group)</h3>
+        <ul class="clean">
+          <li>Developed and enhanced SmartDCOM UI pages and REST‑driven features in an Agile environment.</li>
+          <li>Implemented automation capabilities including ServiceNow API integrations, auto‑closure workflows, and email enhancements.</li>
+          <li>Reduced manual QA effort by <strong>~40%</strong> through optimized testing and workflow improvements.</li>
+          <li>Supported decommission projects, handling <strong>1200+</strong> migration/validation requests using <strong>Jenkins</strong> and <strong>ServiceNow</strong> with zero business impact.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid cols-2">
+        <div class="card tile">
+          <h3>Core Engineering</h3>
+          <ul class="clean">
+            <li><strong>Languages:</strong> Java, Python, SQL, R</li>
+            <li><strong>Backend:</strong> Spring Boot, REST APIs</li>
+            <li><strong>Frontend:</strong> React, Angular, TypeScript, JavaScript, HTML, CSS</li>
+          </ul>
+        </div>
+        <div class="card tile">
+          <h3>Platforms & Practices</h3>
+          <ul class="clean">
+            <li><strong>Databases:</strong> SQL Server, MySQL, MongoDB</li>
+            <li><strong>Tools:</strong> Git, Jenkins, ServiceNow, TestNG, Selenium</li>
+            <li><strong>Methodologies:</strong> Agile, SDLC, UAT, Automation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications --> & Certifications -->
+    <section id="education">
+      <h2>Education & Certifications</h2>
+      <div class="grid cols-2">
+        <article class="card tile">
+          <div class="kicker">2024 – Present · Cork, Ireland</div>
+          <h3>MSc Data Science & Analytics</h3>
+          <div class="meta">Munster Technological University — Expected 2025</div>
+        </article>
+        <article class="card tile">
+          <div class="kicker">Graduated 2021 · Hyderabad, India</div>
+          <h3>B.Tech — Computer Science Engineering</h3>
+          <div class="meta">CMR Institute of Technology (JNTUH)</div>
+        </article>
+      </div>
+      <div class="card tile" style="margin-top:12px">
+        <h3>Certifications</h3>
+        <ul class="clean">
+          <li>Python Data Structures — University of Michigan (Coursera)</li>
+          <li>AI for Everyone — DeepLearning.AI</li>
+          <li>Full Stack Engineering (Java) — Optum Global Solutions</li>
+          <li>Microsoft AZ‑104 — In Progress (Expected: Feb 2026)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card tile">
+        <p class="lead">Open to Software Engineer roles (Full‑Stack / Backend / Automation) in Ireland.</p>
+        <ul class="clean">
+          <li>Email: <a href="mailto:saitejareddy.yeldandi@mycit.ie">saitejareddy.yeldandi@mycit.ie</a></li>
+          <li>Phone: <a href="tel:+353899403943">(+353) 899‑403‑943</a></li>
+          <li>LinkedIn: <a href="https://www.linkedin.com/in/saitejareddy-yeldandi" target="_blank" rel="noreferrer">/in/saitejareddy-yeldandi</a></li>
+          <li>GitHub: <a href="https://github.com/saiteja5656" target="_blank" rel="noreferrer">github.com/saiteja5656</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built with ♥ by Sai Teja · © <span id="year"></span>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle + persist
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const userPref = localStorage.getItem('theme');
+    const setTheme = (mode) => {
+      document.documentElement.style.colorScheme = mode;
+      localStorage.setItem('theme', mode);
+      document.getElementById('themeToggle').textContent = mode === 'dark' ? '☀︎' : '☾';
+    };
+    setTheme(userPref || (prefersDark ? 'dark' : 'light'));
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // Keyboard shortcut (t) to toggle theme
+    document.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='t'){ document.getElementById('themeToggle').click(); }});
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
